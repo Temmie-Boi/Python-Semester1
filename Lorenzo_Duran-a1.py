@@ -64,7 +64,9 @@ while run:
         print("test3")
 
     elif choice == "4": # Display seating chart
-        print("test4")
+        for row in concert_hall:
+            for element in row:
+                print(element, end='')
 
     elif choice == "5": # Save reservation to a file
         afile = open(demoFile, "w") # opens it again, this time writing
