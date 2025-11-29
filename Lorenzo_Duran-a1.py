@@ -1,5 +1,5 @@
 """
-Original Code File:
+Orignal Code File:
 4
 5
 James
@@ -24,63 +24,24 @@ Ryan
 5
 """
 
-from pathlib import Path  # Imported module for pathfinding
+demoFile = r"C:\PROG1926\data\Concert_hall.txt" # where the text file is
+concert_hall = [] # permanant list
+afile = open(demoFile, "r")  # opens the file
 
-concert_hall = []  # Setting up the 2d List
-# print(concert_hall) #confirm 2D list was made
+nrows = afile.readline() # rows
+ncols = afile.readline() # columns
 
+for i in range(int(nrows)):
+    my_row = [] # temporary list
+    for j in range(int(ncols)):
+        my_row.append(afile.readline()) # temporarily reads the row,
+    concert_hall.append(my_row) # adds the temp row into a main one
+afile.close() # close the file
 
-concert_hall_rowcount = []  # setting up additional lists and strings needed
+# print(concert_hall) -> just to check to see if it imported correctly
 
-file_hall = input("Enter file name: ")  # Enter file name
-
-file_path = Path(file_hall)  # Alias for pathfinding
-
-if file_path.is_file():  # Confirms if it is a .txt file and sets up the list
-    if file_path.suffix == ".txt":
-        afile = open(file_hall)
-        rawdata = afile.read()  # Transforms the raw data into usable string
-        rawdata_split = rawdata.split("\n")  # Removes the \n making it legible
-        filteredrawdatasplit = [item for item in rawdata_split if item != ""]  # Removes the empty space
-        col_count = int(rawdata_split[0])  # Confirms column count
-        row_count = int(rawdata_split[1])  # Confirms row count
-        # print (row_count) Confirm row count worked
-        # print (col_count) Confirm column count worked
-        nseats = row_count  # Make row count into an integer for use
-        ncols = col_count  # Make column count into an integer for use
-        num_rows_to_add = nseats  # changes integer name for usability
-        skipped_steps = 2  # sets number for rows and columns to be skipped
-        print()  # empty line for readability
-
-        for i in range(skipped_steps, len(filteredrawdatasplit),
-                       nseats):  # Skipped steps is the starting point, the length of the data, and the size of the chunk
-            chunk = filteredrawdatasplit[i:i + nseats]  # What each chunk comes from and ends at
-            concert_hall.append(chunk)  # Adding the chunks to the list
-
-        for chunk in concert_hall:  # Turns the list into a string to show the customer
-            delimiter = ","  # sets the point for each row
-            show_concerthall = delimiter.join(chunk)  # makes each chunk into its own row
-
-
-        for row_index, row in enumerate(concert_hall): # gathers the numbers of row to allow the customer to see what row each seat is at
-
-            numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
-
-            print(numbered_row_string)  # prints that
-
-
-    else:
-        print("Error in file name, exiting.")  # If the file is not a .txt file, it exits with a specific error.
-        exit()
-
-
-else:
-    print("Error in loading file, exiting.")  # If it is not a file, it exits with a specific error
-    exit()
-
-run = True  # if false it stops
+run = True # if false it stops
 while run:
-    print()
     print("Main Menu\n"
           "----------------------------------------------------\n"
           "1. Add New Reservation\n"
@@ -91,108 +52,33 @@ while run:
           "6. Exit\n"
           "----------------------------------------------------")
 
-    choice = input("Enter your choice: ")  # it's the choice
+    choice = input("Enter your choice: ") # its the choice
 
-    if choice == "1":  # Add new reservation
-        addition_row = input("Enter your desired row number: ")
-        if addition_row not in numbered_row_string: #If row does not match, it kicks out
-            print("Error in adding new reservation, Row does not exist. exiting.")
-        else:
-            addition_column = input("Enter your desired seat number: ")
-        if addition_column not in numbered_row_string: #If column does not match, it kicks out
-            print("Error in adding new reservation, Column does not exist. exiting.")
-        else:
-            addition_row_int = int(addition_row) #turns to an integer
-            addition_column_int = int(addition_column) #turns to an integer
-            real_addition_row_int = addition_row_int - 1 #subtracts one to line up with list because it starts at 0
-            real_addition_column_int = addition_column_int - 1 #subtracts one to line up with list because it starts at 0
-            addition_name = input("Enter your name: ") #Data entry
-            concert_hall[real_addition_row_int][real_addition_column_int] = addition_name #Appends
-            print("Your reservation has been added!\n")
-            # Reprints chart (To Lorenzo: Maybe something in here? It works here but not in 4)
-            for chunk in concert_hall:  # Turns the list into a string to show the customer
-                delimiter = ","  # sets the point for each row
-                show_concerthall = delimiter.join(chunk)  # makes each chunk into its own row
+    if choice == "1": # Add new reservation
+        print("test")
 
-            for row_index, row in enumerate(
-                    concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
+    elif choice == "2": # Edit Existing reservation
+        print("test2")
 
-                numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
+    elif choice == "3": # Cancel Reservation
+        print("test3")
 
-                print(numbered_row_string)  # prints that
+    elif choice == "4": # Display seating chart
+        for row in concert_hall:
+            for element in row:
+                print(element, end='')
 
-    elif choice == "2":  # Edit Existing reservation
-        editing_row = input("Enter your desired row number: ")
-        if editing_row not in numbered_row_string:
-            print("Error in adding new reservation, Row does not exist. exiting.")
-        else:
-            editing_column = input("Enter your desired seat number: ")
-        if editing_column not in numbered_row_string:
-            print("Error in adding new reservation, Column does not exist. exiting.")
-        else:
-            editing_row_int = int(editing_row) #turns to an integer
-            editing_column_int = int(editing_column) #turns to an integer
-            real_editing_row_int = editing_row_int - 1 #subtracts one to line up with list because it starts at 0
-            real_editing_column_int = editing_column_int - 1 #subtracts one to line up with list because it starts at 0
-            editing_name = input("Enter your edited name: ") #Data entry
-            concert_hall[real_editing_row_int][real_editing_column_int] = editing_name #Appends the data entry to the correct spot
-            print("Your reservation has been edited!\n") #Success notification
+    elif choice == "5": # Save reservation to a file
+        afile = open(demoFile, "w") # opens it again, this time writing
 
-            #Reprints chart (To Lorenzo: Maybe something in here? It works here but not in 4)
-            for chunk in concert_hall:  # Turns the list into a string to show the customer
-                delimiter = ","  # sets the point for each row
-                show_concerthall = delimiter.join(chunk)  # makes each chunk into its own row
+        afile.write(nrows) # takes the row
+        afile.write(ncols)  # takes the column
 
-            for row_index, row in enumerate(
-                    concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
+        for row in concert_hall: # i used ai because my fuckass forgot how to structure a for loop
+            for seat in row:
+                afile.write(seat)
 
-                numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
+        afile.close() # close
 
-                print(numbered_row_string)  # prints that
-
-    elif choice == "3":  # Cancel Reservation
-        removing_row = input("Enter your desired row number: ")
-        if removing_row not in numbered_row_string:
-            print("Error in removing reservation, Row does not exist. exiting.")
-        else:
-            removing_column = input("Enter your desired seat number: ")
-        if removing_column not in numbered_row_string:
-            print("Error in removing reservation, Column does not exist. exiting.")
-        else:
-            removing_row_int = int(removing_row) #turns to an integer
-            removing_column_int = int(removing_column) #turns to an integer
-            real_removing_row_int = removing_row_int - 1 #subtracts one to line up with list because it starts at 0
-            real_removing_column_int = removing_column_int - 1 #subtracts one to line up with list because it starts at 0
-            removing_name = removing_column_int #Matches removal spot with seat number
-            concert_hall[real_removing_row_int][real_removing_column_int] = str(removing_name) #Appends change
-            print("Your reservation has been removed!\n") #Success notification
-
-            # Reprints chart (To Lorenzo: Maybe something in here? It works here but not in 4)
-            for chunk in concert_hall:  # Turns the list into a string to show the customer
-                delimiter = ","  # sets the point for each row
-                show_concerthall = delimiter.join(chunk)  # makes each chunk into its own row
-
-            for row_index, row in enumerate(
-                    concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
-
-                numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
-
-                print(numbered_row_string)  # prints that
-
-    elif choice == "4":  # Display seating chart
-        for row_index, row in enumerate(concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
-            numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
-
-            print(numbered_row_string)  # prints that
-
-    elif choice == "5":  # Save reservation to a file # writes a new file
-
-        with open("SavedSeatingChart.txt", "w") as file:
-            for item in rawdata:
-                file.write(item)
-        print(f"Seating Chart saved to file.")
-
-        afile.close()  # close
-
-    elif choice == "6":  # exit
-        break  # exits the program
+    elif choice == "6": # exit
+        run = False
