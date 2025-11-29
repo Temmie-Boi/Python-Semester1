@@ -180,7 +180,10 @@ while run:
                 print(numbered_row_string)  # prints that
 
     elif choice == "4":  # Display seating chart
-        ("test 4")
+        for row_index, row in enumerate(concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
+            numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
+
+            print(numbered_row_string)  # prints that
 
     elif choice == "5":  # Save reservation to a file # writes a new file
 
