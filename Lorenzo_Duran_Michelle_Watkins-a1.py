@@ -199,12 +199,17 @@ while run:
                 print(numbered_row_string)  # prints that
 
     elif choice == "5":  # Save reservation to a file # writes a new file
-        with open(file_hall, "w") as file:
-            for item in rawdata:
-                file.write(item)
-        print(f"Seating Chart saved to file.")
+        file = open(file_hall, "w")
 
-        afile.close()  # close
+        file.write(str(col_count) + "\n")
+        file.write(str(row_count) + "\n")
+
+        for row in concert_hall:
+            for seat in row:
+                file.write(str(seat) + "\n")
+
+        file.close()
+        print("Seating Chart saved to file.")
 
     elif choice == "6":  # exit
         run = False
