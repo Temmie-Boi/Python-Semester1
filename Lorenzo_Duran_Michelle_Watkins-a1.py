@@ -1,4 +1,13 @@
 """
+Program ID: Lorenzo_Duran_Michelle_Watkins-a1
+Programmer: Lorenzo Duran, Mitchelle Watkins
+Reason: To simulate a seating chart/reservation program
+History:
+    Created November 2025
+"""
+
+
+"""
 Original Code File:
 4
 5
@@ -78,6 +87,7 @@ else:
     print("Error in loading file, exiting.")  # If it is not a file, it exits with a specific error
     exit()
 
+
 run = True  # if false it stops
 while run:
     print()
@@ -95,19 +105,19 @@ while run:
 
     if choice == "1":  # Add new reservation
         addition_row = input("Enter your desired row number: ")
-        if addition_row not in numbered_row_string: #If row does not match, it kicks out
+        if addition_row not in numbered_row_string:  # If row does not match, it kicks out
             print("Error in adding new reservation, Row does not exist. exiting.")
         else:
             addition_column = input("Enter your desired seat number: ")
-        if addition_column not in numbered_row_string: #If column does not match, it kicks out
+        if addition_column not in numbered_row_string:  # If column does not match, it kicks out
             print("Error in adding new reservation, Column does not exist. exiting.")
         else:
-            addition_row_int = int(addition_row) #turns to an integer
-            addition_column_int = int(addition_column) #turns to an integer
-            real_addition_row_int = addition_row_int - 1 #subtracts one to line up with list because it starts at 0
-            real_addition_column_int = addition_column_int - 1 #subtracts one to line up with list because it starts at 0
-            addition_name = input("Enter your name: ") #Data entry
-            concert_hall[real_addition_row_int][real_addition_column_int] = addition_name #Appends
+            addition_row_int = int(addition_row)  # turns to an integer
+            addition_column_int = int(addition_column)  # turns to an integer
+            real_addition_row_int = addition_row_int - 1  # subtracts one to line up with list because it starts at 0
+            real_addition_column_int = addition_column_int - 1  # subtracts one to line up with list because it starts at 0
+            addition_name = input("Enter your name: ")  # Data entry
+            concert_hall[real_addition_row_int][real_addition_column_int] = addition_name  # Appends
             print("Your reservation has been added!\n")
             # Reprints chart (To Lorenzo: Maybe something in here? It works here but not in 4)
             for chunk in concert_hall:  # Turns the list into a string to show the customer
@@ -130,15 +140,16 @@ while run:
         if editing_column not in numbered_row_string:
             print("Error in adding new reservation, Column does not exist. exiting.")
         else:
-            editing_row_int = int(editing_row) #turns to an integer
-            editing_column_int = int(editing_column) #turns to an integer
-            real_editing_row_int = editing_row_int - 1 #subtracts one to line up with list because it starts at 0
-            real_editing_column_int = editing_column_int - 1 #subtracts one to line up with list because it starts at 0
-            editing_name = input("Enter your edited name: ") #Data entry
-            concert_hall[real_editing_row_int][real_editing_column_int] = editing_name #Appends the data entry to the correct spot
-            print("Your reservation has been edited!\n") #Success notification
+            editing_row_int = int(editing_row)  # turns to an integer
+            editing_column_int = int(editing_column)  # turns to an integer
+            real_editing_row_int = editing_row_int - 1  # subtracts one to line up with list because it starts at 0
+            real_editing_column_int = editing_column_int - 1  # subtracts one to line up with list because it starts at 0
+            editing_name = input("Enter your edited name: ")  # Data entry
+            concert_hall[real_editing_row_int][
+                real_editing_column_int] = editing_name  # Appends the data entry to the correct spot
+            print("Your reservation has been edited!\n")  # Success notification
 
-            #Reprints chart (To Lorenzo: Maybe something in here? It works here but not in 4)
+            # Reprints chart (To Lorenzo: Maybe something in here? It works here but not in 4)
             for chunk in concert_hall:  # Turns the list into a string to show the customer
                 delimiter = ","  # sets the point for each row
                 show_concerthall = delimiter.join(chunk)  # makes each chunk into its own row
@@ -149,6 +160,7 @@ while run:
                 numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
 
                 print(numbered_row_string)  # prints that
+
 
     elif choice == "3":  # Cancel Reservation
         removing_row = input("Enter your desired row number: ")
@@ -172,23 +184,22 @@ while run:
                 delimiter = ","  # sets the point for each row
                 show_concerthall = delimiter.join(chunk)  # makes each chunk into its own row
 
-            for row_index, row in enumerate(
-                    concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
+            for row_index, row in enumerate(concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
 
                 numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
 
                 print(numbered_row_string)  # prints that
 
     elif choice == "4":  # Display seating chart
-        for row_index, row in enumerate(
-                concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
-            numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
 
-            print(numbered_row_string)  # prints that
+         for row_index, row in enumerate(concert_hall):  # gathers the numbers of row to allow the customer to see what row each seat is at
+
+                numbered_row_string = f"Row {row_index + 1}: {','.join(row)}"  # Joins it so the row text and number can be in one place
+
+                print(numbered_row_string)  # prints that
 
     elif choice == "5":  # Save reservation to a file # writes a new file
-
-        with open("SavedSeatingChart.txt", "w") as file:
+        with open(file_hall, "w") as file:
             for item in rawdata:
                 file.write(item)
         print(f"Seating Chart saved to file.")
@@ -196,4 +207,5 @@ while run:
         afile.close()  # close
 
     elif choice == "6":  # exit
+        run = False
         break  # exits the program
